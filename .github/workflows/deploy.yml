@@ -55,7 +55,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Confirm the site exists
         run: test -f "sites/$SITE/package.json" || { echo "::error::sites/$SITE does not exist"; exit 1; }
