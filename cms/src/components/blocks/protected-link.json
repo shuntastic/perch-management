@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_blocks_protected_links",
+  "info": { "displayName": "Protected link", "icon": "link" },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true, "maxLength": 160 },
+    "type": { "type": "enumeration", "enum": ["file", "url"], "default": "file", "required": true },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files", "images", "videos", "audios"],
+      "description": "Used when type is file."
+    },
+    "url": { "type": "string", "description": "Used when type is url. Must start with https://" }
+  }
+}

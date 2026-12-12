@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_blocks_contact_forms",
+  "info": {
+    "displayName": "Contact form",
+    "icon": "envelop",
+    "description": "Messages go to the site's contact email unless overridden here."
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "maxLength": 120 },
+    "intro": { "type": "text", "maxLength": 500 },
+    "successMessage": { "type": "string", "default": "Thank you. Your message has been sent.", "maxLength": 200 },
+    "showName": { "type": "boolean", "default": true },
+    "showEmail": { "type": "boolean", "default": true },
+    "showPhone": { "type": "boolean", "default": false },
+    "showMessage": { "type": "boolean", "default": true },
+    "recipientsOverride": {
+      "type": "string",
+      "description": "Optional. One or more email addresses separated by commas. Replaces the site contact email for this form."
+    }
+  }
+}

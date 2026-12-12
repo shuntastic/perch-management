@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_protected_links_groups",
+  "info": {
+    "displayName": "Password-protected documents",
+    "icon": "lock",
+    "description": "Links stay hidden until the visitor enters the password."
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "default": "Residents Documents", "maxLength": 120 },
+    "prompt": { "type": "string", "default": "Enter the password to view documents.", "maxLength": 300 },
+    "password": {
+      "type": "string",
+      "required": true,
+      "private": true,
+      "minLength": 8,
+      "description": "Shared password for this block. It never appears in the public site code; only a bcrypt hash is deployed. Changing it requires redeploying the site."
+    },
+    "links": { "type": "component", "repeatable": true, "component": "blocks.protected-link" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_blocks_directory_tables",
+  "info": {
+    "displayName": "Directory table",
+    "icon": "table",
+    "description": "Commercial directory. Add columns first, then rows with one cell per column."
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "maxLength": 120 },
+    "columns": { "type": "component", "repeatable": true, "component": "directory.column", "required": true, "min": 1 },
+    "rows": { "type": "component", "repeatable": true, "component": "directory.row" }
+  }
+}

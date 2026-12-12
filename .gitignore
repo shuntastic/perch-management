@@ -1,0 +1,31 @@
+node_modules/
+dist/
+build/
+storybook-static/
+.cache/
+.tmp/
+*.log
+.DS_Store
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Strapi
+cms/.strapi/
+cms/.tmp/
+cms/public/uploads/*
+!cms/public/uploads/.gitkeep
+
+# Generated per-site build inputs (see tools/fetch-content)
+sites/*/.generated/
+sites/*/public/media/
+
+# PHP
+vendor/
+.phpunit.result.cache
+
+# Local portable toolchain (PHP, phars)
+.tools/

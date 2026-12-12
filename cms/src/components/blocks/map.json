@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_blocks_maps",
+  "info": {
+    "displayName": "Map and address",
+    "icon": "pin",
+    "description": "Google Maps embed with the address beside or below it."
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "maxLength": 120 },
+    "embed": {
+      "type": "text",
+      "required": true,
+      "description": "In Google Maps choose Share, Embed a map, then paste either the iframe code or just its src URL."
+    },
+    "address": { "type": "text", "required": true, "maxLength": 400 },
+    "layout": { "type": "enumeration", "enum": ["side-by-side", "stacked"], "default": "side-by-side" }
+  }
+}

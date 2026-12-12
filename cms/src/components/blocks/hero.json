@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_blocks_heroes",
+  "info": {
+    "displayName": "Header image (hero)",
+    "icon": "picture",
+    "description": "Full-browser-window image with optional title, text and button."
+  },
+  "options": {},
+  "attributes": {
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "title": { "type": "string", "maxLength": 120 },
+    "text": { "type": "text", "maxLength": 400 },
+    "cta": { "type": "component", "repeatable": false, "component": "shared.cta" },
+    "positionX": {
+      "type": "enumeration",
+      "enum": ["left", "center", "right"],
+      "default": "left",
+      "required": true,
+      "description": "Horizontal position of the text block on the image."
+    },
+    "positionY": {
+      "type": "enumeration",
+      "enum": ["top", "center", "bottom"],
+      "default": "bottom",
+      "required": true,
+      "description": "Vertical position of the text block on the image."
+    },
+    "textAlign": {
+      "type": "enumeration",
+      "enum": ["left", "center", "right"],
+      "default": "left",
+      "required": true,
+      "description": "Alignment of the title, text and button inside the text block."
+    }
+  }
+}

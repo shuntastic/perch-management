@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sites",
+  "info": {
+    "singularName": "site",
+    "pluralName": "sites",
+    "displayName": "Site",
+    "description": "One website for one property."
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true,
+      "description": "Must match the folder name in /sites and the GitHub Actions 'site' input."
+    },
+    "domain": { "type": "string", "required": true, "description": "Example: example.com (no https://)" },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "SVG (recommended, stays sharp at any size), PNG or WebP. Use light artwork: the header is dark or sits over a photo. Outline any text in SVGs."
+    },
+    "favicon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "seoTitle": { "type": "string", "maxLength": 70 },
+    "seoDescription": { "type": "text", "maxLength": 200 },
+    "seoImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "footerText": { "type": "text" },
+    "contactEmail": {
+      "type": "string",
+      "required": true,
+      "private": true,
+      "description": "Where contact form messages are sent. Separate several addresses with commas. Never published in the site code."
+    },
+    "mailFrom": {
+      "type": "email",
+      "private": true,
+      "description": "Sender address for contact emails. Use an address on the site's own domain for best delivery. Defaults to noreply@domain."
+    },
+    "turnstileSiteKey": { "type": "string", "description": "Optional Cloudflare Turnstile site key (public)." },
+    "theme": { "type": "component", "repeatable": false, "component": "theme.theme", "required": true },
+    "sections": { "type": "relation", "relation": "oneToMany", "target": "api::section.section", "mappedBy": "site" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_directory_rows",
+  "info": {
+    "displayName": "Row",
+    "icon": "bulletList",
+    "description": "One cell per column, in the same order as the columns above."
+  },
+  "options": {},
+  "attributes": {
+    "cells": { "type": "component", "repeatable": true, "component": "directory.cell" }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_directory_cells",
+  "info": { "displayName": "Cell", "icon": "layout" },
+  "options": {},
+  "attributes": {
+    "value": { "type": "string", "maxLength": 300 }
+  }
+}

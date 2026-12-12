@@ -1,0 +1,5 @@
+# Replace @your-org/platform with the real GitHub team or user.
+*                       @your-org/platform
+/packages/server-php/   @your-org/platform
+/cms/                   @your-org/platform
+/.github/               @your-org/platform

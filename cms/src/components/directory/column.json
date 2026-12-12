@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_directory_columns",
+  "info": { "displayName": "Column", "icon": "layout" },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true, "maxLength": 60 }
+  }
+}

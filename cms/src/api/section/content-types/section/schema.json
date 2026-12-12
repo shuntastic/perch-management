@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sections",
+  "info": {
+    "singularName": "section",
+    "pluralName": "sections",
+    "displayName": "Section",
+    "description": "One band of the single-page site (Home, About, Directory, ...)."
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Used in the link, e.g. about becomes https://site.com/#about. Lowercase letters, numbers and hyphens. Unique within a site."
+    },
+    "menuLabel": { "type": "string", "description": "Defaults to the title." },
+    "showInMenu": { "type": "boolean", "default": true },
+    "order": { "type": "integer", "default": 0, "description": "Lower numbers appear first." },
+    "site": { "type": "relation", "relation": "manyToOne", "target": "api::site.site", "inversedBy": "sections", "required": true },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "blocks.hero",
+        "blocks.rich-text",
+        "blocks.directory-table",
+        "blocks.gallery",
+        "blocks.contact-form",
+        "blocks.map",
+        "blocks.protected-links"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@perch/llm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "perch-llm": "./cli.mjs"
+  }
+}

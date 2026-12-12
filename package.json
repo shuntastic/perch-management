@@ -1,0 +1,49 @@
+{
+  "name": "property-sites",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-site platform for property managers: Strapi CMS + React/Vite/MUI/GSAP sites deployed to LAMP.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "packages/*",
+    "sites/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "dev:cms": "npm --prefix cms run develop",
+    "storybook": "npm run storybook -w @perch/ui",
+    "build-storybook": "npm run build-storybook -w @perch/ui",
+    "dev": "node tools/dev-site/index.mjs",
+    "content": "node tools/dev-site/index.mjs --content-only",
+    "new-site": "node tools/new-site/index.mjs",
+    "build:site": "node tools/build-site/index.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "prepare": "node tools/prepare.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.0",
+    "@commitlint/config-conventional": "^19.8.0",
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-jsx-a11y": "^6.10.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^16.0.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.5.0",
+    "prettier": "^3.5.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.30.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs,json,md,yml,yaml,css}": "prettier --write",
+    "*.{ts,tsx,js,jsx,mjs}": "eslint --fix"
+  }
+}

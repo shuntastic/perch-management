@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_theme_themes",
+  "info": {
+    "displayName": "Theme",
+    "icon": "brush",
+    "description": "Colors, fonts and shape for this site. Hex colors like #1f3a5f."
+  },
+  "options": {},
+  "attributes": {
+    "primary": { "type": "string", "default": "#1f3a5f", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "onPrimary": { "type": "string", "default": "#ffffff", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "secondary": { "type": "string", "default": "#b3432b", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "onSecondary": { "type": "string", "default": "#ffffff", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "background": { "type": "string", "default": "#ffffff", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "surface": { "type": "string", "default": "#f3f4f6", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "text": { "type": "string", "default": "#111827", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "textMuted": { "type": "string", "default": "#4b5563", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "onImage": { "type": "string", "default": "#ffffff", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "scrim": { "type": "string", "default": "#0b1220", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "border": { "type": "string", "default": "#8c929c", "regex": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "headingFont": {
+      "type": "string",
+      "description": "CSS font-family. The font files must be included in the site's code (see docs/adding-a-site.md)."
+    },
+    "bodyFont": { "type": "string" },
+    "baseFontSize": { "type": "integer", "min": 14, "max": 20, "default": 16 },
+    "headingWeight": { "type": "integer", "min": 300, "max": 900, "default": 700 },
+    "buttonRadius": { "type": "integer", "min": 0, "max": 32, "default": 0 },
+    "cardRadius": { "type": "integer", "min": 0, "max": 32, "default": 0 },
+    "motionPreset": { "type": "enumeration", "enum": ["calm", "standard", "snappy"], "default": "calm" },
+    "headerStyle": { "type": "enumeration", "enum": ["transparent", "solid"], "default": "transparent" }
+  }
+}

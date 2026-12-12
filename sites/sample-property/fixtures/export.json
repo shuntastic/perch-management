@@ -1,0 +1,251 @@
+{
+  "public": {
+    "slug": "sample-property",
+    "name": "Sample Property",
+    "domain": "sample-property.example",
+    "logo": {
+      "url": "assets/8d9f2a23-logo_12c8e7d91e.svg",
+      "alt": "Harborview Commons",
+      "width": 240,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "name": "logo.svg"
+    },
+    "seo": {
+      "title": "Harborview Commons",
+      "description": "Residences and neighborhood shops in the heart of the harbor district."
+    },
+    "footerText": "2026 Harborview Commons. All rights reserved.",
+    "theme": {
+      "colors": {
+        "primary": "#1f3a5f",
+        "onPrimary": "#ffffff",
+        "secondary": "#b3432b",
+        "onSecondary": "#ffffff",
+        "background": "#ffffff",
+        "surface": "#f3f4f6",
+        "text": "#111827",
+        "textMuted": "#4b5563",
+        "onImage": "#ffffff",
+        "scrim": "#0b1220",
+        "border": "#8c929c"
+      },
+      "typography": {
+        "baseFontSize": 16,
+        "headingWeight": 700
+      },
+      "shape": {
+        "buttonRadius": 0,
+        "cardRadius": 0
+      },
+      "motion": {
+        "preset": "calm"
+      },
+      "header": {
+        "style": "transparent"
+      }
+    },
+    "sections": [
+      {
+        "id": "pgtanmex113n8rh65vp4dq7c",
+        "slug": "home",
+        "title": "Home",
+        "menuLabel": "Home",
+        "showInMenu": true,
+        "blocks": [
+          {
+            "type": "hero",
+            "id": "hero-2",
+            "image": {
+              "url": "assets/cbeb33de-hero_home_f881592698.jpg",
+              "alt": "Illustration of apartment buildings at dusk",
+              "width": 3840,
+              "height": 2160,
+              "mime": "image/jpeg",
+              "name": "hero-home.jpg"
+            },
+            "title": "Harborview Commons",
+            "text": "Thoughtfully managed homes and neighborhood shops by the water.",
+            "cta": {
+              "label": "Explore the directory",
+              "href": "#directory",
+              "variant": "contained",
+              "newTab": false
+            },
+            "positionX": "left",
+            "positionY": "bottom",
+            "textAlign": "left"
+          }
+        ]
+      },
+      {
+        "id": "n42w0qx6ezb1cim1eio0g9ak",
+        "slug": "about",
+        "title": "About",
+        "menuLabel": "About",
+        "showInMenu": true,
+        "blocks": [
+          {
+            "type": "rich-text",
+            "id": "rich-text-2",
+            "html": "<h3>About the property</h3><p>Harborview Commons brings together 120 residences, a landscaped courtyard and a row of locally owned shops and services.</p><p>Our on-site team is committed to responsive management, well-kept grounds and a welcoming community.</p><p>Whether you live here or run a business here, you can reach the office any time through the contact section below.</p>",
+            "columns": "two"
+          },
+          {
+            "type": "gallery",
+            "id": "gallery-2",
+            "images": [
+              {
+                "url": "assets/dce389f6-gallery_1_c0d2374f46.jpg",
+                "alt": "Hills and sun illustration",
+                "width": 3200,
+                "height": 1800,
+                "mime": "image/jpeg",
+                "name": "gallery-1.jpg"
+              },
+              {
+                "url": "assets/bd188f51-gallery_2_436bfac1dc.jpg",
+                "alt": "Brick building front illustration",
+                "width": 3200,
+                "height": 1800,
+                "mime": "image/jpeg",
+                "name": "gallery-2.jpg"
+              },
+              {
+                "url": "assets/0bd4b36a-gallery_3_96dbe93aec.jpg",
+                "alt": "Trees and lawn illustration",
+                "width": 3200,
+                "height": 1800,
+                "mime": "image/jpeg",
+                "name": "gallery-3.jpg"
+              }
+            ],
+            "layout": "contained",
+            "maxWidth": 1100,
+            "transition": "fade",
+            "autoplay": false,
+            "intervalMs": 6000
+          }
+        ]
+      },
+      {
+        "id": "uhsfsihebpjz7syrjnq8kmvo",
+        "slug": "residents",
+        "title": "Residents",
+        "menuLabel": "Residents",
+        "showInMenu": true,
+        "blocks": [
+          {
+            "type": "protected-links",
+            "id": "protected-links-2",
+            "title": "Residents and HOA documents",
+            "prompt": "Enter the residents password to view documents."
+          }
+        ]
+      },
+      {
+        "id": "puuzjlfklo6ytcnqgxq1qrh9",
+        "slug": "directory",
+        "title": "Directory",
+        "menuLabel": "Directory",
+        "showInMenu": true,
+        "blocks": [
+          {
+            "type": "directory-table",
+            "id": "directory-table-2",
+            "title": "Commercial directory",
+            "columns": ["Business", "Suite", "Phone", "Website", "Hours"],
+            "rows": [
+              ["Harbor Coffee", "101", "(555) 010-1001", "harborcoffee.example", "Mon-Sun 7am-6pm"],
+              [
+                "Northside Dental",
+                "102",
+                "(555) 010-1002",
+                "northsidedental.example",
+                "Mon-Fri 8am-5pm"
+              ],
+              [
+                "Lantern Books",
+                "110",
+                "(555) 010-1003",
+                "lanternbooks.example",
+                "Tue-Sun 10am-7pm"
+              ],
+              ["Tidewater Yoga", "201", "(555) 010-1004", "tidewateryoga.example", "Daily 6am-8pm"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kkbqpkq0scf1fy91iecn2muc",
+        "slug": "contact",
+        "title": "Contact",
+        "menuLabel": "Contact",
+        "showInMenu": true,
+        "blocks": [
+          {
+            "type": "contact-form",
+            "id": "contact-form-2",
+            "title": "Contact the office",
+            "intro": "Send us a message and we will reply within one business day.",
+            "successMessage": "Thank you. Your message has been sent.",
+            "fields": {
+              "name": true,
+              "email": true,
+              "phone": true,
+              "message": true
+            }
+          },
+          {
+            "type": "map",
+            "id": "map-2",
+            "title": "Find us",
+            "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2965.0824050173574!2d-93.63905718459418!3d41.60390027924854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDM2JzE0LjAiTiA5M8KwMzgnMTUuNiJX!5e0!3m2!1sen!2sus!4v1",
+            "address": "100 Harbor Street\nHarborview, ST 00000",
+            "layout": "side-by-side"
+          }
+        ]
+      }
+    ]
+  },
+  "server": {
+    "siteSlug": "sample-property",
+    "siteName": "Sample Property",
+    "allowedOrigins": ["https://sample-property.example", "https://www.sample-property.example"],
+    "mail": {
+      "from": "noreply@sample-property.example",
+      "defaultTo": ["office@sample-property.example"]
+    },
+    "contactBlocks": {
+      "contact-form-2": {
+        "to": ["office@sample-property.example"],
+        "fields": {
+          "name": true,
+          "email": true,
+          "phone": true,
+          "message": true
+        },
+        "title": "Contact the office"
+      }
+    },
+    "protectedBlocks": {
+      "protected-links-2": {
+        "passwordHash": "$2b$10$XQiEdAD6cH9Bo6F6FJ1qXutwWRr3WvAH4fdkOTNpdUiMhZaI07/O6",
+        "links": [
+          {
+            "id": "l3",
+            "label": "Community rules and regulations",
+            "type": "url",
+            "url": "https://example.com/rules"
+          },
+          {
+            "id": "l4",
+            "label": "HOA meeting calendar",
+            "type": "url",
+            "url": "https://example.com/calendar"
+          }
+        ]
+      }
+    }
+  }
+}

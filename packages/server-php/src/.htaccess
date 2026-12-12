@@ -1,0 +1,26 @@
+Options -Indexes
+DirectoryIndex disabled
+
+<IfModule mod_php.c>
+  php_flag display_errors off
+</IfModule>
+
+# Only the four public endpoints are reachable.
+<FilesMatch "\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<FilesMatch "^(contact|token|unlock|download)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+  </IfModule>
+</FilesMatch>

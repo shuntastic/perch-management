@@ -1,0 +1,11 @@
+{
+  "name": "@perch/server-php",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PHP runtime handlers copied into every site build by tools/generate-php.",
+  "scripts": {
+    "lint:php": "node scripts/php.mjs lint",
+    "test": "node scripts/php.mjs test",
+    "typecheck": "node scripts/php.mjs analyse"
+  }
+}

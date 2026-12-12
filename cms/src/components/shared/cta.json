@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_ctas",
+  "info": {
+    "displayName": "Call to action",
+    "icon": "cursor",
+    "description": "A button. Use a #section-slug to scroll to another section."
+  },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true, "maxLength": 60 },
+    "href": {
+      "type": "string",
+      "required": true,
+      "description": "https://..., #section-slug, mailto:..., or tel:..."
+    },
+    "variant": { "type": "enumeration", "enum": ["contained", "outlined"], "default": "contained" },
+    "newTab": { "type": "boolean", "default": false }
+  }
+}

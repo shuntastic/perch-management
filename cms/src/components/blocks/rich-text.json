@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_blocks_rich_texts",
+  "info": {
+    "displayName": "Text block",
+    "icon": "align-left",
+    "description": "Formatted text (headings, lists, links, images), shown in one or two columns."
+  },
+  "options": {},
+  "attributes": {
+    "body": { "type": "blocks", "required": true },
+    "columns": { "type": "enumeration", "enum": ["one", "two"], "default": "one" }
+  }
+}

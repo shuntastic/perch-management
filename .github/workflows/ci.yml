@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, openssl, curl, fileinfo
+          tools: composer
+          coverage: none
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Install PHP dev dependencies
+        run: composer install --no-interaction --prefer-dist
+        working-directory: packages/server-php
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Formatting (Prettier)
+        run: npm run format:check
+
+      - name: Typecheck (TypeScript, PHPStan)
+        run: npm run typecheck
+
+      - name: Unit tests (Vitest, PHPUnit)
+        run: npm test
+
+      - name: Build Storybook
+        run: npm run build-storybook
+
+      - name: Build the sample site from its fixture (no CMS needed)
+        run: npm run build:fixture -w @perch/site-sample-property
+
+      - name: Lint the generated PHP
+        run: |
+          set -e
+          find sites/sample-property/dist/api -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  cms:
+    name: CMS typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cms
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cms/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          # Strapi refuses to build without these; the values are throwaway CI values.
+          APP_KEYS: ci-a,ci-b,ci-c,ci-d
+          API_TOKEN_SALT: ci-salt
+          ADMIN_JWT_SECRET: ci-admin
+          TRANSFER_TOKEN_SALT: ci-transfer
+          JWT_SECRET: ci-jwt
+          ENCRYPTION_KEY: ci-encryption
+
+  php-compat:
+    name: PHP ${{ matrix.php }} compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, openssl, curl, fileinfo
+          tools: composer
+          coverage: none
+      - run: composer update --no-interaction --prefer-dist
+        working-directory: packages/server-php
+      - run: vendor/bin/phpunit
+        working-directory: packages/server-php

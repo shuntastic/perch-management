@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# Local development for one site: fetch content from the local CMS, then start Vite.
+#   scripts/dev sample-property
+#   scripts/dev site-sample-property --port 5174
+#   scripts/dev sample-property --no-fetch
+set -eu
+cd "$(dirname "$0")/.."
+exec node tools/dev-site/index.mjs "$@"

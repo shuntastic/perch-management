@@ -1,0 +1,147 @@
+name: Deploy site
+
+# Manual only: an admin chooses a site and runs this from the Actions tab.
+# Each site maps to a GitHub Environment with the same name as its slug (for example
+# "sample-property"). Put the secrets below in that environment so one site's credentials can
+# never be used to deploy another, and add "required reviewers" there if you want a second pair
+# of eyes on production deploys.
+#
+# Environment secrets
+#   STRAPI_URL            https://cms.example.com (no trailing slash)
+#   BUILD_EXPORT_SECRET   same value as BUILD_EXPORT_SECRET in the Strapi environment
+#   SSH_HOST              web host name
+#   SSH_USER              deploy user
+#   SSH_KEY               private key (OpenSSH format) for that user
+#   SSH_KNOWN_HOSTS       output of `ssh-keyscan -t ed25519 <host>`; pins the host key
+#   DEPLOY_PATH           absolute path of the site's web root on the server, e.g. /var/www/example.com/public_html
+# Environment variables (optional)
+#   SSH_PORT              defaults to 22
+#   SITE_URL              https://example.com; enables the post-deploy checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Site slug (the folder name under sites/)'
+        required: true
+        type: string
+      dry_run:
+        description: 'Build and show what would change, but do not upload'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.site }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: ${{ inputs.dry_run && 'Dry run' || 'Deploy' }} ${{ inputs.site }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.site }}
+    env:
+      SITE: ${{ inputs.site }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Validate the site slug
+        run: |
+          if ! [[ "$SITE" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "::error::'$SITE' is not a valid site slug."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Confirm the site exists
+        run: test -f "sites/$SITE/package.json" || { echo "::error::sites/$SITE does not exist"; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, openssl, curl, fileinfo
+          coverage: none
+
+      - run: npm ci
+
+      - name: Build (content from Strapi, app, PHP handlers)
+        run: node tools/build-site/index.mjs "$SITE"
+        env:
+          STRAPI_URL: ${{ secrets.STRAPI_URL }}
+          BUILD_EXPORT_SECRET: ${{ secrets.BUILD_EXPORT_SECRET }}
+
+      - name: Lint generated PHP
+        run: find "sites/$SITE/dist/api" -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Refuse to ship secrets or local files by accident
+        env:
+          BUILD_EXPORT_SECRET: ${{ secrets.BUILD_EXPORT_SECRET }}
+        run: |
+          cd "sites/$SITE/dist"
+          test ! -e api/private/config.local.php || { echo "::error::config.local.php must never be deployed from CI"; exit 1; }
+          if grep -rIlF -- "$BUILD_EXPORT_SECRET" . ; then echo "::error::The build secret leaked into the output"; exit 1; fi
+
+      - name: Configure SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+
+      - name: Upload
+        working-directory: sites/${{ inputs.site }}/dist
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          case "$DEPLOY_PATH" in /*/*) ;; *) echo "::error::DEPLOY_PATH must be an absolute path with at least two segments"; exit 1;; esac
+
+          SSH_CMD="ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          COMMON=(-rlptz --chmod=D755,F644 --itemize-changes -e "$SSH_CMD"
+            # Files that live only on the server and must survive every deploy.
+            --exclude 'api/private/config.local.php'
+            --exclude 'api/private/state/')
+          DEST="$SSH_USER@$SSH_HOST:${DEPLOY_PATH%/}/"
+          DRY=()
+          if [ "$DRY_RUN" = "true" ]; then DRY=(--dry-run); echo "Dry run: nothing will be changed."; fi
+
+          # Pass 1: everything except the entry point. New hashed assets land before the page that uses them.
+          rsync "${COMMON[@]}" "${DRY[@]}" --exclude 'index.html' ./ "$DEST"
+          # Pass 2: the entry point, then remove files that no longer exist in the build.
+          rsync "${COMMON[@]}" "${DRY[@]}" --delete ./ "$DEST"
+
+      - name: Post-deploy checks
+        if: ${{ !inputs.dry_run && vars.SITE_URL != '' }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          base="${SITE_URL%/}"
+          echo "Home page responds"
+          curl -fsS --retry 3 --retry-delay 5 -o /dev/null "$base/"
+          echo "Contact form token endpoint responds"
+          curl -fsS --retry 3 --retry-delay 5 -o /dev/null "$base/api/token.php?block=healthcheck" || \
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "$base/api/token.php?block=healthcheck")" = "404" ]
+          for path in api/private/config.php api/lib/Config.php api/private/state/secret.key; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$base/$path")
+            echo "$path -> $code"
+            if [ "$code" = "200" ]; then
+              echo "::error::$path is publicly readable. Check that AllowOverride is enabled so .htaccess files apply."
+              exit 1
+            fi
+          done
