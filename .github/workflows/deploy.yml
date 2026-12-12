@@ -60,7 +60,7 @@ jobs:
       - name: Confirm the site exists
         run: test -f "sites/$SITE/package.json" || { echo "::error::sites/$SITE does not exist"; exit 1; }
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
