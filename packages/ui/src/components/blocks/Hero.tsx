@@ -112,7 +112,7 @@ export function Hero({ block }: { block: HeroBlock }) {
       ref={root}
       sx={{
         position: 'relative',
-        minHeight: '100svh',
+        minHeight: 'var(--p-section-min-h, 100svh)',
         display: 'flex',
         alignItems: placeY.alignItems,
         overflow: 'hidden',

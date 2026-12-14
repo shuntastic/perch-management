@@ -32,6 +32,10 @@ export function Section({ section, tone }: { section: SectionType; tone: 'plain'
         data-section={section.slug}
         sx={{
           scrollMarginTop: 'var(--p-header-h)',
+          // Every section fills at least the viewport; taller content simply grows the section.
+          minHeight: 'var(--p-section-min-h, 100vh)',
+          display: 'flex',
+          flexDirection: 'column',
           outline: 'none',
           bgcolor: tone === 'tinted' ? 'background.paper' : 'background.default',
         }}
@@ -44,6 +48,10 @@ export function Section({ section, tone }: { section: SectionType; tone: 'plain'
               key={`band-${i}`}
               sx={{
                 py: { xs: 9, md: 15 },
+                // Take the space the min-height leaves and centre content within it, so short
+                // sections don't leave a blank band at the bottom.
+                flex: '1 0 auto',
+                alignContent: 'center',
                 display: 'grid',
                 gap: { xs: 9, md: 14 },
               }}
