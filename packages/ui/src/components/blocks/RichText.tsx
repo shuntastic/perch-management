@@ -1,6 +1,7 @@
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import type { RichTextBlock } from '@perch/content';
+import { useSite } from '../../context';
 
 /**
  * Formatted text in one or two columns. The HTML was sanitized at build time
@@ -8,6 +9,8 @@ import type { RichTextBlock } from '@perch/content';
  */
 export function RichText({ block }: { block: RichTextBlock }) {
   const two = block.columns === 'two';
+  const { site } = useSite();
+  const center = site.theme.layout?.centerContent === true;
   return (
     <Container maxWidth="lg">
       <Box
@@ -15,6 +18,8 @@ export function RichText({ block }: { block: RichTextBlock }) {
         dangerouslySetInnerHTML={{ __html: block.html }}
         sx={{
           maxWidth: two ? 'none' : '46rem',
+          // Centers the column on the page; the text inside stays left-aligned.
+          mx: center ? 'auto' : undefined,
           fontSize: '1.0625rem',
           lineHeight: 1.75,
           columnGap: { md: 6 },
