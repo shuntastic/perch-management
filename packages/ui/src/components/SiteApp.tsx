@@ -59,9 +59,17 @@ export function SiteApp({ content, themeOverride, apiBase = './api/' }: SiteAppP
     [content],
   );
 
+  // Components read the theme from the context, so hand them the one that includes the override.
   const ctx: SiteContextValue = useMemo(
-    () => ({ site: content, motion, reducedMotion, apiBase, goTo, firstHeroId }),
-    [content, motion, reducedMotion, apiBase, goTo, firstHeroId],
+    () => ({
+      site: { ...content, theme: themeConfig },
+      motion,
+      reducedMotion,
+      apiBase,
+      goTo,
+      firstHeroId,
+    }),
+    [content, themeConfig, motion, reducedMotion, apiBase, goTo, firstHeroId],
   );
 
   // Page title for sites whose first hero has no title: keep exactly one h1 in the document.

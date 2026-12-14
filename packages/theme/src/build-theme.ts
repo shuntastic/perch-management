@@ -28,8 +28,12 @@ export function buildMuiTheme(config: ThemeConfig): Theme {
     typography: {
       fontFamily: typography.bodyFont,
       fontSize: typography.baseFontSize,
-      h1: { ...headingStyle, fontSize: 'clamp(2.5rem, 6vw + 1rem, 5.5rem)' },
-      h2: { ...headingStyle, fontSize: 'clamp(2rem, 3.5vw + 1rem, 3.5rem)' },
+      h1: {
+        ...headingStyle,
+        fontSize: `clamp(2.5rem, 4vw + 1rem, 4rem)`,
+        // fontSize: `clamp(2.5rem, 6vw + 1rem, ${typography.h1MaxSize ?? 5.5}rem)`,
+      },
+      h2: { ...headingStyle, fontSize: 'clamp(2rem, 3vw + 1rem, 3rem)' },
       h3: { ...headingStyle, fontSize: 'clamp(1.5rem, 2vw + 0.75rem, 2.25rem)' },
       h4: { ...headingStyle, fontSize: '1.5rem' },
       h5: { ...headingStyle, fontSize: '1.25rem' },
