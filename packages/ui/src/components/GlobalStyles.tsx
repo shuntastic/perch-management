@@ -7,7 +7,15 @@ export function SiteGlobalStyles({ theme }: { theme: ThemeConfig }) {
   return (
     <MuiGlobalStyles
       styles={{
-        ':root': { ...themeToCssVars(theme), '--p-header-h': '72px' },
+        ':root': {
+          ...themeToCssVars(theme),
+          '--p-header-h': '72px',
+          // Default minimum height of every section: one full viewport. `vh` is the baseline;
+          // browsers with small-viewport units use `svh`, which is identical on desktop but does
+          // not overflow behind the collapsible URL bar on mobile. Override per site if needed.
+          '--p-section-min-h': '100vh',
+        },
+        '@supports (min-height: 100svh)': { ':root': { '--p-section-min-h': '100svh' } },
         '@media (max-width: 599.95px)': { ':root': { '--p-header-h': '64px' } },
         html: { scrollBehavior: 'auto', WebkitTextSizeAdjust: '100%' },
         body: { margin: 0, overflowX: 'hidden' },
