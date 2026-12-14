@@ -26,7 +26,7 @@ const ERRORS: Record<string, string> = {
  * after the password is verified server-side, and downloads stream through ./api/download.php.
  */
 export function ProtectedLinks({ block }: { block: ProtectedLinksBlock }) {
-  const { apiBase, motion, reducedMotion } = useSite();
+  const { site, apiBase, motion, reducedMotion } = useSite();
   const api = useMemo(() => createApi(apiBase), [apiBase]);
 
   const [links, setLinks] = useState<ProtectedLinkItem[] | null>(null);
@@ -91,12 +91,16 @@ export function ProtectedLinks({ block }: { block: ProtectedLinksBlock }) {
 
   const titleId = `${block.id}-title`;
   const unlocked = links !== null;
+  // With centered content, the heading and the password form share one centered column; once the
+  // links are shown, both use the full width of the block.
+  const center = site.theme.layout?.centerContent === true;
+  const narrowColumn = center && !unlocked ? { maxWidth: 460, mx: 'auto' } : undefined;
 
   return (
     <Container maxWidth="md">
-      <div ref={headingRef}>
+      <Box ref={headingRef} sx={narrowColumn}>
         <BlockHeading id={titleId}>{block.title}</BlockHeading>
-      </div>
+      </Box>
 
       {!unlocked ? (
         <Box
@@ -105,7 +109,7 @@ export function ProtectedLinks({ block }: { block: ProtectedLinksBlock }) {
           noValidate
           aria-labelledby={titleId}
           data-reveal
-          sx={{ maxWidth: 460 }}
+          sx={{ maxWidth: 460, mx: center ? 'auto' : undefined }}
         >
           <Box
             sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'text.secondary', mb: 1 }}
