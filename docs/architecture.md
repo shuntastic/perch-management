@@ -79,6 +79,12 @@ GSAP drives the scroll-spy, reveal animations, gallery transitions and menu. All
 `sites/<slug>/src/theme.override.ts`. The header is transparent over a hero image and solid elsewhere. Logos should be light artwork
 so they read on both dark and image backgrounds; a dark logo needs a theme with `header.style = solid` and a light primary color.
 
+Code-only options (set in `theme.override.ts`, not exposed in the CMS): `header.style = 'transparent-then-white'` (no background at the
+top of the page, white with dark text once scrolled; the logo must read on white), `header.menuButton = 'icon'` (hamburger icon only)
+`typography.h1MaxSize` (rem; upper bound of the hero title's fluid size, default 5.5) and `layout.centerContent` (centers narrow
+columns such as single-column text and the password form on the page; text inside stays left-aligned) and `gallery.controls = 'centered'`
+(centered dots with borderless previous/next arrows on either side).
+
 ## Local model helper
 
 `tools/llm` talks to a local llama.cpp server (default `http://127.0.0.1:64667/v1`, override with `LLM_BASE_URL`/`LLM_MODEL`) to draft
