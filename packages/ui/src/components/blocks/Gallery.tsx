@@ -19,7 +19,10 @@ import { gsap } from '../../lib/gsap';
  *   visitor prefers reduced motion.
  */
 export function Gallery({ block }: { block: GalleryBlock }) {
-  const { motion, reducedMotion } = useSite();
+  const { site, motion, reducedMotion } = useSite();
+  const center = site.theme.layout?.centerContent === true;
+  const centeredControls = site.theme.gallery?.controls === 'centered';
+  const arrowSx = centeredControls ? plainControlSx : controlSx;
   const count = block.images.length;
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
@@ -96,6 +99,65 @@ export function Gallery({ block }: { block: GalleryBlock }) {
 
   const labelId = `${block.id}-label`;
   const fullWidth = block.layout === 'full-width';
+
+  const prevButton = (
+    <IconButton onClick={prev} aria-label="Previous slide" sx={arrowSx}>
+      <ArrowBackIcon />
+    </IconButton>
+  );
+  const nextButton = (
+    <IconButton onClick={next} aria-label="Next slide" sx={arrowSx}>
+      <ArrowForwardIcon />
+    </IconButton>
+  );
+  const pauseButton = canAutoplay ? (
+    <IconButton
+      onClick={() => setUserPaused((p) => !p)}
+      aria-label={userPaused ? 'Start automatic slide show' : 'Pause automatic slide show'}
+      sx={{
+        ...arrowSx,
+        // Off to the side of the centered group; wraps below it on small screens.
+        ...(centeredControls && { position: { md: 'absolute' }, right: { md: 0 } }),
+      }}
+    >
+      {userPaused ? <PlayArrowIcon /> : <PauseIcon />}
+    </IconButton>
+  ) : null;
+  const dots = (
+    <Box
+      role="group"
+      aria-label="Choose a slide"
+      sx={{
+        display: 'flex',
+        gap: 0,
+        ml: centeredControls ? undefined : 'auto',
+        alignItems: 'center',
+      }}
+    >
+      {block.images.map((_, i) => (
+        <IconButton
+          key={i}
+          onClick={() => goTo(i)}
+          aria-label={`Show slide ${i + 1}`}
+          aria-current={i === index ? 'true' : undefined}
+          // 44px hit area, small visual dot.
+          sx={{ width: 33, height: 33, borderRadius: 0 }}
+        >
+          <Box
+            aria-hidden
+            sx={{
+              width: 12,
+              height: 12,
+              bgcolor: i === index ? 'primary.main' : 'transparent',
+              border: '2px solid',
+              borderRadius: '50%',
+              borderColor: 'primary.main',
+            }}
+          />
+        </IconButton>
+      ))}
+    </Box>
+  );
 
   const carousel = (
     <Box
@@ -182,50 +244,26 @@ export function Gallery({ block }: { block: GalleryBlock }) {
             gap: 1,
             mt: 1.5,
             flexWrap: 'wrap',
+            position: 'relative',
+            justifyContent: centeredControls ? 'center' : undefined,
           }}
         >
-          <IconButton onClick={prev} aria-label="Previous slide" sx={controlSx}>
-            <ArrowBackIcon />
-          </IconButton>
-          <IconButton onClick={next} aria-label="Next slide" sx={controlSx}>
-            <ArrowForwardIcon />
-          </IconButton>
-          {canAutoplay ? (
-            <IconButton
-              onClick={() => setUserPaused((p) => !p)}
-              aria-label={userPaused ? 'Start automatic slide show' : 'Pause automatic slide show'}
-              sx={controlSx}
-            >
-              {userPaused ? <PlayArrowIcon /> : <PauseIcon />}
-            </IconButton>
-          ) : null}
-          <Box
-            role="group"
-            aria-label="Choose a slide"
-            sx={{ display: 'flex', gap: 0.5, ml: 'auto', alignItems: 'center' }}
-          >
-            {block.images.map((_, i) => (
-              <IconButton
-                key={i}
-                onClick={() => goTo(i)}
-                aria-label={`Show slide ${i + 1}`}
-                aria-current={i === index ? 'true' : undefined}
-                // 44px hit area, small visual dot.
-                sx={{ width: 44, height: 44, borderRadius: 0 }}
-              >
-                <Box
-                  aria-hidden
-                  sx={{
-                    width: 12,
-                    height: 12,
-                    bgcolor: i === index ? 'primary.main' : 'transparent',
-                    border: '2px solid',
-                    borderColor: 'primary.main',
-                  }}
-                />
-              </IconButton>
-            ))}
-          </Box>
+          {/* DOM order matches the visual order, so keyboard focus moves the way the eye does. */}
+          {centeredControls ? (
+            <>
+              {prevButton}
+              {dots}
+              {nextButton}
+              {pauseButton}
+            </>
+          ) : (
+            <>
+              {prevButton}
+              {nextButton}
+              {pauseButton}
+              {dots}
+            </>
+          )}
         </Box>
       ) : null}
     </Box>
@@ -235,7 +273,15 @@ export function Gallery({ block }: { block: GalleryBlock }) {
     <Box>
       {block.title ? (
         <Container maxWidth="lg">
-          <BlockHeading id={labelId}>{block.title}</BlockHeading>
+          {/* Lines the title up with a contained gallery that is narrower than the page column. */}
+          <Box
+            sx={{
+              maxWidth: center && !fullWidth ? block.maxWidth : undefined,
+              mx: center ? 'auto' : undefined,
+            }}
+          >
+            <BlockHeading id={labelId}>{block.title}</BlockHeading>
+          </Box>
         </Container>
       ) : null}
       {fullWidth ? carousel : <Container maxWidth="lg">{carousel}</Container>}
@@ -251,4 +297,13 @@ const controlSx = {
   borderColor: 'primary.main',
   color: 'primary.main',
   '&:hover': { bgcolor: 'primary.main', color: 'primary.contrastText' },
+} as const;
+
+/** Borderless variant used with centered controls. */
+const plainControlSx = {
+  width: 48,
+  height: 48,
+  borderRadius: 'var(--p-button-radius)',
+  color: 'primary.main',
+  '&:hover': { bgcolor: 'color-mix(in srgb, currentColor 10%, transparent)' },
 } as const;
